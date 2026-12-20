@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>AuraBank — Démonstration</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2a;--panel2:#19243a;--muted:#91a0b8;--text:#f5f7fb;--blue:#82aaff;--green:#65ddb0;--line:#26334a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#20375d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:440px;margin:auto;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom));}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 2px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.2px}
+.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#9bbcff,#466cba);display:grid;place-items:center;color:#091225;font-weight:900;font-size:21px;box-shadow:0 8px 24px #557bc544}
+.avatar{width:38px;height:38px;border:1px solid #34435d;border-radius:50%;display:grid;place-items:center;color:#dce7ff;background:#17243a}
+.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+.balance{margin-top:6px;font-size:39px;font-weight:750;letter-spacing:-1.7px}
+.balance small{font-size:20px;color:#c2cee2;font-weight:500}
+.balance-card{padding:22px;border:1px solid #334765;border-radius:25px;background:linear-gradient(135deg,#1b2b47,#101a2b 72%);box-shadow:0 18px 40px #0005;position:relative;overflow:hidden}
+.balance-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff12;border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
+.balance-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.status{font-size:10px;color:#b7c9e8;border:1px solid #526a8e;padding:5px 8px;border-radius:99px}
+.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 25px}
+.action{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:13px 4px;text-align:center;color:var(--text);font:inherit;cursor:pointer}
+.action span{display:grid;place-items:center;margin:0 auto 7px;width:35px;height:35px;border-radius:12px;background:#233653;color:#bcd1ff;font-size:19px}
+.action b{font-size:11px;font-weight:600}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
+.section-head h2{font-size:17px;margin:0}.section-head button{border:0;background:none;color:var(--blue);font:inherit;font-size:12px}
+.transactions{border:1px solid var(--line);border-radius:20px;background:#101827;overflow:hidden}
+.tx{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #202c40}.tx:last-child{border:0}
+.tx-icon{width:42px;height:42px;border-radius:14px;background:#1d2a40;display:grid;place-items:center;font-size:18px}
+.tx-info{flex:1}.tx-info b{display:block;font-size:13px}.tx-info small{color:var(--muted);font-size:11px}
+.amount{font-weight:700;font-size:13px}.positive{color:var(--green)}
+.card-preview{margin-top:22px;padding:18px;border-radius:21px;background:linear-gradient(120deg,#273c61,#111c30);border:1px solid #435879}
+.card-top{display:flex;justify-content:space-between;align-items:center}.chip{width:34px;height:25px;border:1px solid #b8c8df88;border-radius:6px;background:linear-gradient(135deg,#b7c9df55,#ffffff12)}
+.card-number{margin:24px 0 18px;letter-spacing:2px;font-size:16px;color:#e4ecfa}.card-bottom{display:flex;justify-content:space-between;font-size:10px;color:#bdcbe0;text-transform:uppercase}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);padding:12px 22px calc(12px + env(safe-area-inset-bottom));background:#0e1625ee;backdrop-filter:blur(18px);border-top:1px solid #25334a;display:flex;justify-content:space-around}
+nav button{background:none;border:0;color:#91a0b8;font:inherit;font-size:10px;display:grid;gap:4px;justify-items:center}nav button.active{color:#a9c4ff}nav strong{font-size:19px;font-weight:500}
+.notice{text-align:center;color:#8998b0;font-size:10px;margin:18px 8px 0}
+.modal{display:none;position:fixed;inset:0;background:#0009;align-items:flex-end;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.sheet{width:min(440px,100%);background:#151f30;border:1px solid #34445d;border-radius:24px;padding:22px}.sheet h3{margin:0 0 8px}.sheet p{color:#aab8cc;font-size:13px}.sheet button{width:100%;padding:13px;border:0;border-radius:13px;background:#8eafff;color:#0a1426;font-weight:750;margin-top:12px}
+@media(min-width:600px){body:before{content:"Cette démonstration est optimisée pour téléphone.";display:block;text-align:center;color:#8fa0b9;font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><div class="logo">A</div>AuraBank</div><div class="avatar">AB</div></header>
+<section class="balance-card">
+ <div class="balance-row"><div class="eyebrow">SOLDE DE DÉMONSTRATION</div><span class="status">● SIMULATION</span></div>
+ <div class="balance" id="balance">2 450,00 <small>€</small></div>
+ <div class="sub">Compte fictif · aucune valeur monétaire réelle</div>
+</section>
+<section class="actions" aria-label="Actions de démonstration">
+ <button class="action" data-action="Envoyer"><span>↗</span><b>Envoyer</b></button>
+ <button class="action" data-action="Recevoir"><span>↙</span><b>Recevoir</b></button>
+ <button class="action" data-action="Ajouter"><span>＋</span><b>Ajouter</b></button>
+ <button class="action" data-action="Détails"><span>•••</span><b>Détails</b></button>
+</section>
+<div class="section-head"><h2>Activité récente</h2><button id="all">Voir tout</button></div>
+<section class="transactions" id="transactions">
+ <div class="tx"><div class="tx-icon">☕</div><div class="tx-info"><b>Café Central</b><small>Aujourd'hui · 10:42</small></div><div class="amount">− 4,80 €</div></div>
+ <div class="tx"><div class="tx-icon">↙</div><div class="tx-info"><b>Virement de démonstration</b><small>Hier · 16:20</small></div><div class="amount positive">+ 250,00 €</div></div>
+ <div class="tx"><div class="tx-icon">🛍</div><div class="tx-info"><b>Boutique Mode</b><small>18 déc. · 12:05</small></div><div class="amount">− 39,90 €</div></div>
+</section>
+<section class="card-preview">
+ <div class="card-top"><b>AuraBank</b><div class="chip"></div></div>
+ <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
+ <div class="card-bottom"><span>CARTE FICTIVE</span><span>DEMO MEMBER</span></div>
+</section>
+<p class="notice">AuraBank est une maquette indépendante. Les soldes, cartes et opérations affichés sont entièrement fictifs. Aucun paiement ni virement réel n'est possible.</p>
+</main>
+<nav><button class="active"><strong>⌂</strong>Accueil</button><button data-action="Cartes"><strong>▣</strong>Cartes</button><button data-action="Paiements"><strong>⇄</strong>Paiements</button><button data-action="Profil"><strong>◉</strong>Profil</button></nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sheet"><h3 id="modal-title">Démonstration</h3><p id="modal-text">Cette action est simulée. Aucune opération bancaire réelle ne sera effectuée.</p><button id="close">Compris</button></div></div>
+<script>
+const modal=document.getElementById('modal'), title=document.getElementById('modal-title'), message=document.getElementById('modal-text');
+function show(name){title.textContent=name+' — mode démonstration';message.textContent='Cette fonctionnalité est présentée à titre de maquette. Aucun argent réel ne sera envoyé, reçu ou débité.';modal.classList.add('show')}
+document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.action)));
+document.getElementById('all').addEventListener('click',()=>show('Historique complet'));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body>
+</html>
